@@ -1,0 +1,184 @@
+<!DOCTYPE html>  <html lang="en">    <head>        <meta charset="UTF-8" />      
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />      
+  <title>Sonar Bangla Secure Order Form</title>      
+  <style>      
+    body {      
+      font-family: Arial, sans-serif;      
+      background:#f0f2f5;      
+      padding:20px;      
+    }      
+    .container {      
+      max-width:520px;      
+      margin:auto;      
+      background:#fff;      
+      padding:25px;      
+      border-radius:15px;      
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);      
+    }      
+    .logo {      
+      width:100px;      
+      display:block;      
+      margin:0 auto 10px auto;      
+    }      
+    h2 {      
+      color:#333;      
+      text-align:center;      
+      margin-top:5px;      
+      margin-bottom:15px;      
+    }      
+    .warning {      
+      background:#fff3cd;      
+      border:1px solid #ffeeba;      
+      padding:10px;      
+      border-radius:8px;      
+      margin-bottom:15px;      
+      color:#856404;      
+      font-size:14px;      
+      text-align:center;      
+    }      
+    .field-box {      
+      margin-bottom:15px;      
+      text-align:left;      
+    }      
+    label {      
+      font-weight:bold;      
+      display:block;      
+      margin-bottom:6px;      
+    }      
+    input, select {      
+      width:100%;      
+      padding:10px;      
+      border-radius:8px;      
+      border:1px solid #ccc;      
+      font-size:16px;      
+      box-sizing:border-box;      
+    }      
+    .row {      
+      display:flex;      
+      gap:10px;      
+    }      
+    .row > div {      
+      flex:1;      
+    }      
+    button {      
+      width:100%;      
+      padding:12px;      
+      background:#ff9800;      
+      color:#fff;      
+      border:none;      
+      border-radius:8px;      
+      font-size:16px;      
+      font-weight:bold;      
+      cursor:pointer;      
+    }      
+    button:hover { background:#e68900; }      
+    #msg { margin-top:10px; font-weight:bold; text-align:center; }      
+    .error { color:#d32f2f; }      
+    .ok { color:#2e7d32; }      
+  </style>      
+</head>      
+<body>      
+  <div class="container">      
+    <!-- Logo -->      
+      <img src="https://i.ibb.co/qZbqYt3/IMG-20250824-153803.png" alt="Sonar Bangla Logo" class="logo" />    <!-- Warning -->      
+<div class="warning">      
+  ⚠ Please fill only correct information. Fake or wrong entry will not be accepted.<br>      
+  ⚠ সঠিক তথ্য দিন, ভুল বা ফালতু তথ্য দিলে অর্ডার গ্রহণ করা হবে না।      
+</div>    <h2>Sonar Bangla Order Form</h2>    <form id="orderForm" novalidate>      
+  <div class="field-box">      
+    <label>Name:</label>      
+    <input type="text" id="name" placeholder="Your full name" required />      
+  </div>      <div class="field-box">      
+    <label>Mobile:</label>      
+    <input type="tel" id="mobile" placeholder="10-digit mobile (India)" required />      
+  </div>      <div class="field-box">      
+    <label>Product:</label>      
+    <select id="product" required>      
+      <option value="">-- Choose --</option>      
+      <option>Haldi Powder – 1 kg</option>      
+      <option>Besan Powder – 500 g</option>      
+      <option>Sattu – 1 kg</option> <!-- ✅ New Product -->      
+    </select>      
+  </div>      <div class="field-box">      
+    <label>Quantity (max 20):</label>      
+    <input type="number" id="qty" min="1" max="20" value="1" required inputmode="numeric" />      
+  </div>      <div class="row">      
+    <div class="field-box">      
+      <label>PIN (6 digits):</label>      
+      <input type="text" id="pin" placeholder="e.g., 723213" required inputmode="numeric" />      
+    </div>      
+    <div class="field-box">      
+      <label>District:</label>      
+      <input type="text" id="district" value="Purulia" disabled />      
+    </div>      
+  </div>      <div class="field-box">      
+    <label>Village:</label>      
+    <input type="text" id="village" placeholder="Type your village name" required />      
+  </div>      <div class="row">      
+    <div class="field-box">      
+      <label>PO (Post Office):</label>      
+      <input type="text" id="po" placeholder="Type PO" required />      
+    </div>      
+    <div class="field-box">      
+      <label>PS (Police Station):</label>      
+      <input type="text" id="ps" placeholder="Type PS" required />      
+    </div>      
+  </div>      <p id="msg"></p>      
+  <button type="submit">Place Order</button>      
+</form>    </div>    <script>      
+    const form = document.getElementById("orderForm");      
+    const nameEl = document.getElementById("name");      
+    const mobileEl = document.getElementById("mobile");      
+    const productEl = document.getElementById("product");      
+    const qtyEl = document.getElementById("qty");      
+    const pinEl = document.getElementById("pin");      
+    const villageEl = document.getElementById("village");      
+    const poEl = document.getElementById("po");      
+    const psEl = document.getElementById("ps");      
+    const msgEl = document.getElementById("msg");    const nameOK = (v) => /^[A-Za-z\s.]{2,}$/.test(v);      
+const mobileOK = (v) => /^[6-9]\d{9}$/.test(v);      
+const qtyOK = (v) => /^\d+$/.test(v) && +v >= 1 && +v <= 20;      
+const pinOK = (v) => /^\d{6}$/.test(v);      
+const textOK = (v) => /^[A-Za-z0-9\s\-.,()]{2,}$/.test(v);      form.addEventListener("submit", function (e) {
+e.preventDefault();
+msgEl.className = "error";
+msgEl.textContent = "";
+
+const name = nameEl.value.trim();
+const mobile = mobileEl.value.trim();
+const product = productEl.value.trim();
+const qty = qtyEl.value.trim();
+const pin = pinEl.value.trim();
+const village = villageEl.value.trim();
+const po = poEl.value.trim();
+const ps = psEl.value.trim();
+
+if (!nameOK(name)) { msgEl.textContent = "Please enter a valid name."; return; }
+if (!mobileOK(mobile)) { msgEl.textContent = "Enter valid mobile."; return; }
+if (!product) { msgEl.textContent = "Please choose a product."; return; }
+if (!qtyOK(qty)) { msgEl.textContent = "Quantity must be 1–20."; return; }
+if (!pinOK(pin)) { msgEl.textContent = "PIN must be 6 digits."; return; }
+if (!textOK(village)) { msgEl.textContent = "Enter valid village."; return; }
+if (!textOK(po)) { msgEl.textContent = "Enter valid PO."; return; }
+if (!textOK(ps)) { msgEl.textContent = "Enter valid PS."; return; }
+
+const message =
+🛒 New Order\n +
+Name: ${name}\n +
+Mobile: ${mobile}\n +
+Product: ${product}\n +
+Quantity: ${qty}\n +
+Village: ${village}\n +
+PO: ${po}\n +
+PS: ${ps}\n +
+PIN: ${pin}\n +
+District: Purulia;
+
+const whatsappNumber = "918509349861";
+const url = https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)};
+window.open(url, "_blank");
+});
+
+</script>  </body>
+
+</html>  
